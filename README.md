@@ -2,7 +2,7 @@
 
 A library for Arduino that provides useful classes for physical computing projects, including joystick input, OLED graphics, signal filtering, and more. Created for courses at the [Makeability Lab](https://makeabilitylab.cs.washington.edu/), University of Washington.
 
-📖 **Course website:** [makeabilitylab.github.io/physcomp](https://makeabilitylab.github.io/physcomp/)
+📖 **Interactive textbook:** [makeabilitylab.github.io/physcomp](https://makeabilitylab.github.io/physcomp/)
 
 ## What's Included
 
@@ -60,6 +60,7 @@ These example sketches are included with the library (**File → Examples → Ma
 | Example | What it demonstrates |
 |---------|---------------------|
 | BallBounceObjectOriented | Ball with velocity, boundary detection, `isOutOfBoundsX/Y` |
+| BallBounceShapes | Shows all shape, collision detection with `overlaps()` |
 | FlappyBird | Game loop, subclassing Rectangle, collision with `overlaps()` |
 | Pong | Two-player input (joystick + buttons), ball-paddle collision, scoring |
 | MoveBallJoystickTest | ParallaxJoystick controlling a Ball on the OLED |
