@@ -11,9 +11,15 @@
  *       headers before this file if not already included.
  *
  * @author Jon E. Froehlich
- * @jonfroehlich
- * https://jonfroehlich.github.io/
- * https://makeabilitylab.github.io/physcomp/advancedio/oled.html
+ *
+ * Learn more in the Physical Computing textbook:
+ *  - OLED displays: https://makeabilitylab.github.io/physcomp/advancedio/oled.html
+ *
+ * By Professor Jon E. Froehlich
+ * Director, Makeability Lab: https://makeabilitylab.cs.washington.edu/
+ * Physical Computing Textbook: https://makeabilitylab.github.io/physcomp/
+ *
+ * SPDX-License-Identifier: MIT
  */
 #pragma once
 #include <Arduino.h>

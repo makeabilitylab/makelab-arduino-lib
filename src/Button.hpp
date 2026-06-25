@@ -26,15 +26,18 @@
  *
  *   void loop() {
  *     myButton.read();
- *     if (myButton.isPressed())  { /* held down   */ }
- *     if (myButton.wasPressed()) { /* just released */ }
+ *     if (myButton.isPressed())  { }  // held down
+ *     if (myButton.wasPressed()) { }  // just released
  *   }
  * @endcode
  *
  * @author Jon E. Froehlich
- * @jonfroehlich
- * https://jonfroehlich.github.io/
- * https://makeabilitylab.github.io/physcomp/
+ *
+ * By Professor Jon E. Froehlich
+ * Director, Makeability Lab: https://makeabilitylab.cs.washington.edu/
+ * Physical Computing Textbook: https://makeabilitylab.github.io/physcomp/
+ *
+ * SPDX-License-Identifier: MIT
  */
 #pragma once
 #include <Arduino.h>

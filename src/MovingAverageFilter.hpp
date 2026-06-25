@@ -24,9 +24,12 @@
  * @see https://makeabilitylab.github.io/physcomp/advancedio/smoothing-input.html
  *
  * @author Jon E. Froehlich
- * @jonfroehlich
- * https://jonfroehlich.github.io/
- * https://makeabilitylab.github.io/physcomp/
+ *
+ * By Professor Jon E. Froehlich
+ * Director, Makeability Lab: https://makeabilitylab.cs.washington.edu/
+ * Physical Computing Textbook: https://makeabilitylab.github.io/physcomp/
+ *
+ * SPDX-License-Identifier: MIT
  */
 #pragma once
 #include <Arduino.h>
