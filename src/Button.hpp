@@ -26,8 +26,8 @@
  *
  *   void loop() {
  *     myButton.read();
- *     if (myButton.isPressed())  { /* held down   */ }
- *     if (myButton.wasPressed()) { /* just released */ }
+ *     if (myButton.isPressed())  { }  // held down
+ *     if (myButton.wasPressed()) { }  // just released
  *   }
  * @endcode
  *
