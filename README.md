@@ -1,6 +1,10 @@
 # Makeability Lab Arduino Library
 
+[![arduino-library-badge](https://www.ardu-badge.com/badge/MakeabilityLab.svg)](https://www.ardu-badge.com/MakeabilityLab)
+
 A library for Arduino that provides useful classes for physical computing projects, including joystick input, OLED graphics, signal filtering, and more. Created for courses at the [Makeability Lab](https://makeabilitylab.cs.washington.edu/), University of Washington.
+
+Officially available in the [Arduino Library Manager](https://www.arduino.cc/reference/en/libraries/) — search for **MakeabilityLab**.
 
 📖 **Interactive textbook:** [makeabilitylab.github.io/physcomp](https://makeabilitylab.github.io/physcomp/)
 
@@ -21,7 +25,7 @@ A library for Arduino that provides useful classes for physical computing projec
 
 ### Option 1: Arduino Library Manager (recommended)
 
-In the Arduino IDE: **Sketch → Include Library → Manage Libraries…**, then search for **"Makeability Lab"** and click **Install**.
+In the Arduino IDE: **Sketch → Include Library → Manage Libraries…**, then search for **"MakeabilityLab"** and click **Install**.
 
 This will also automatically install the required dependencies (Adafruit SSD1306 and Adafruit GFX).
 
