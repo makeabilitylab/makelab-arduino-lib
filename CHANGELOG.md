@@ -12,6 +12,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - New example sketches for previously uncovered classes: `SimpleLineGraphA0`,
   `ScrollingLineGraphA0`, `ScrollingLineGraphTwoInputs`, `ButtonBasic`,
   `SmoothAnalogInput`, `ClosestColorMatch`, and `ListSdFiles`.
+- `Button`: `wasReleased()` and `wasJustPressed()` edge detectors — clearer
+  companions to the legacy `wasPressed()` (which, despite its name, fires on
+  release and is now documented as such). Added `timeSinceLastRead()` and
+  `lastReadTimestamp()`.
 
 ### Changed (breaking)
 - The four public enums are now **scoped (`enum class`)**: `ShapeType`,
@@ -28,6 +32,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   (it owns heap memory), preventing a double-free on copy.
 - `MovingAverageFilter` guards against a non-positive window size.
 - `ScrollingLineGraph` guards against a non-positive buffer size.
+- `Button` no longer emits a `-Wreorder` warning (constructor initializer-list
+  order now matches declaration order).
 
 ### Internal / housekeeping
 - Standardized on `bool` (over Arduino's `boolean`) and `nullptr` (over `NULL`).

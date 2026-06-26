@@ -50,6 +50,8 @@ getShapeType	KEYWORD2
 getName	KEYWORD2
 isPressed	KEYWORD2
 wasPressed	KEYWORD2
+wasReleased	KEYWORD2
+wasJustPressed	KEYWORD2
 didStateChange	KEYWORD2
 add	KEYWORD2
 getAverage	KEYWORD2
