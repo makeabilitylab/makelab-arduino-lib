@@ -11,7 +11,7 @@
  * https://youtu.be/MJt9kSNlsU4
  *
  * See also:
- * LineGraph.hpp
+ * SimpleLineGraph.hpp (the simplest, non-scrolling graph)
  * ScrollingLineGraphMultiValue.hpp
  *
  * @section usage Usage Example
@@ -44,7 +44,7 @@
 #include <Adafruit_SSD1306.h>
 
 /** @brief Drawing primitive for the graph: connected lines or individual points. */
-enum GraphPrimitive {
+enum class GraphPrimitive {
   POINTS,  ///< Draw each sample as an individual pixel
   LINES    ///< Draw connected line segments between samples
 };
@@ -54,7 +54,7 @@ class ScrollingLineGraph {
     int _yMin = DEFAULT_MIN_Y;
     int _yMax = DEFAULT_MAX_Y;
 
-    boolean _isAutoYAxis = true;
+    bool _isAutoYAxis = true;
 
     int _xGraph = 0;            // in pixels
     int _yGraph = 0;            // in pixels
@@ -63,14 +63,14 @@ class ScrollingLineGraph {
 
     int* _circularBuffer;
     int _curWriteIndex = 0;
-    boolean _isBufferFull = false;
+    bool _isBufferFull = false;
     int _bufferSize = -1;
 
     String _dataLabel = "";
-    GraphPrimitive _drawGraphPrimitive = LINES;
+    GraphPrimitive _drawGraphPrimitive = GraphPrimitive::LINES;
 
-    boolean _drawAxis = true;
-    boolean _drawLegend = true;
+    bool _drawAxis = true;
+    bool _drawLegend = true;
 
   public:
     static const int DEFAULT_MIN_Y = 0;
@@ -87,7 +87,13 @@ class ScrollingLineGraph {
       _widthGraph = graphWidth;
       _heightGraph = graphHeight;
 
+      // The buffer holds one sample per horizontal pixel of the drawable area.
+      // Guard against a non-positive size (e.g., if xGraph >= width) so we
+      // never call new int[<= 0].
       _bufferSize = _widthGraph - _xGraph;
+      if (_bufferSize < 1) {
+        _bufferSize = 1;
+      }
       _circularBuffer = new int[_bufferSize];
 
       // initialize all the readings to 0:
@@ -97,9 +103,9 @@ class ScrollingLineGraph {
     }
 
     ~ScrollingLineGraph() {
-      if (_circularBuffer != NULL) {
+      if (_circularBuffer != nullptr) {
         delete[] _circularBuffer;
-        _circularBuffer = NULL;
+        _circularBuffer = nullptr;
         _bufferSize = -1;
       }
     }
@@ -107,11 +113,11 @@ class ScrollingLineGraph {
     ScrollingLineGraph(const ScrollingLineGraph&) = delete;
     ScrollingLineGraph& operator=(const ScrollingLineGraph&) = delete;
 
-    void setDrawLegend(boolean drawLegendOn) { _drawLegend = drawLegendOn; }
+    void setDrawLegend(bool drawLegendOn) { _drawLegend = drawLegendOn; }
 
-    void setDrawAxis(boolean drawAxisOn) { _drawAxis = drawAxisOn; }
+    void setDrawAxis(bool drawAxisOn) { _drawAxis = drawAxisOn; }
 
-    void setAutoYAxis(boolean autoYAxisOn) { _isAutoYAxis = autoYAxisOn; }
+    void setAutoYAxis(bool autoYAxisOn) { _isAutoYAxis = autoYAxisOn; }
 
     void setMinMaxY(int minY, int maxY) {
       _yMin = min(minY, maxY);
@@ -214,7 +220,7 @@ class ScrollingLineGraph {
         int sensorVal = _circularBuffer[i];
 
         // draw the line (or point)
-        if (_drawGraphPrimitive == POINTS) {
+        if (_drawGraphPrimitive == GraphPrimitive::POINTS) {
           drawPoint(disp, xPos, sensorVal);
         } else {
           if (xPos > _xGraph) {
@@ -231,7 +237,7 @@ class ScrollingLineGraph {
         int sensorVal = _circularBuffer[i];
 
         //draw the line (or point)
-        if (_drawGraphPrimitive == POINTS) {
+        if (_drawGraphPrimitive == GraphPrimitive::POINTS) {
           drawPoint(disp, xPos, sensorVal);
         } else {
           // prevSensorVal carries across the buffer boundary correctly

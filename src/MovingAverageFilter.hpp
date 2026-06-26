@@ -36,7 +36,7 @@
 
 class MovingAverageFilter {
   protected:
-    int* _samples = NULL;        ///< Circular buffer of sample values
+    int* _samples = nullptr;        ///< Circular buffer of sample values
     int _windowSize = -1;        ///< Number of samples in the window
     long _sampleTotal = 0;       ///< Running sum of all samples in the buffer
     int _curReadIndex = 0;       ///< Next write position in the circular buffer
@@ -49,6 +49,11 @@ class MovingAverageFilter {
      * @param windowSize The window size of the moving average filter (must be > 0)
      */
     MovingAverageFilter(int windowSize) {
+      // Guard against a non-positive window: a size < 1 would mean new int[0]
+      // (or a negative size) and a divide-by-zero in getAverage(). Clamp to 1.
+      if (windowSize < 1) {
+        windowSize = 1;
+      }
       _samples = new int[windowSize];
       _windowSize = windowSize;
 
@@ -60,9 +65,9 @@ class MovingAverageFilter {
 
     /** @brief Destructor. Frees the sample buffer. */
     ~MovingAverageFilter() {
-      if (_samples != NULL) {
+      if (_samples != nullptr) {
         delete[] _samples;
-        _samples = NULL;
+        _samples = nullptr;
         _windowSize = -1;
       }
     }

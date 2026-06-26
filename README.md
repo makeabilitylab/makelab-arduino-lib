@@ -15,6 +15,7 @@ Officially available in the [Arduino Library Manager](https://www.arduino.cc/ref
 | `ParallaxJoystick` | `ParallaxJoystick.hpp` | Read input from a [Parallax 2-Axis Joystick](https://www.parallax.com/product/2-axis-joystick/), with support for different orientations |
 | `Button` | `Button.hpp` | Debounced digital button with press/release detection |
 | `Shape`, `Rectangle`, `RoundRect`, `Triangle`, `Circle`, `Ball` | `Shape.hpp` | Drawing primitives with collision detection, velocity, and boundary checking for monochrome OLEDs (Adafruit SSD1306) |
+| `SimpleLineGraph` | `SimpleLineGraph.hpp` | Simplest non-scrolling line graph: fills left to right, then restarts at x=0 |
 | `ScrollingLineGraph` | `ScrollingLineGraph.hpp` | Single-value scrolling line graph for OLEDs |
 | `ScrollingLineGraphMultiValue` | `ScrollingLineGraphMultiValue.hpp` | Multi-value scrolling line graph with per-line symbols |
 | `MovingAverageFilter` | `MovingAverageFilter.hpp` | Sliding-window moving average for smoothing sensor input |
@@ -69,6 +70,13 @@ These example sketches are included with the library (**File → Examples → Ma
 | Pong | Two-player input (joystick + buttons), ball-paddle collision, scoring |
 | MoveBallJoystickTest | ParallaxJoystick controlling a Ball on the OLED |
 | CollisionTest | Polymorphism with Shape pointers, mixed Ball/Rectangle collision |
+| SimpleLineGraphA0 | Non-scrolling graph of an analog input with `SimpleLineGraph` |
+| ScrollingLineGraphA0 | Scrolling, auto-scaling graph of an analog input with `ScrollingLineGraph` |
+| ScrollingLineGraphTwoInputs | Two-series scrolling graph (A0/A1) with `ScrollingLineGraphMultiValue` |
+| ButtonBasic | Debounced press/release detection with `Button` |
+| SmoothAnalogInput | Smoothing a noisy analog input with `MovingAverageFilter` |
+| ClosestColorMatch | Nearest named-color matching with `ColorName` |
+| ListSdFiles | Counting and listing SD-card files with `FileUtils` |
 
 ## Dependencies
 
@@ -167,6 +175,20 @@ void loop() {
   int raw = analogRead(A0);
   filter.add(raw);
   int smoothed = filter.getAverage();
+}
+```
+
+### SimpleLineGraph
+
+The simplest line graph: non-scrolling. It fills the screen left to right, then clears and restarts at x=0. It keeps no history buffer, so your loop does **not** call `display.clearDisplay()` — the drawing persists until it wraps.
+
+```cpp
+SimpleLineGraph graph(128, 64);  // width, height in pixels
+
+void loop() {
+  graph.addValue(display, analogRead(A0));  // draws one bar, advances the pen
+  display.display();                        // note: no clearDisplay()!
+  delay(5);
 }
 ```
 

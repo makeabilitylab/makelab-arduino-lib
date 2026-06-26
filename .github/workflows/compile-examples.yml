@@ -57,6 +57,8 @@ jobs:
             - name: Adafruit SSD1306
             - name: Adafruit GFX Library
             - name: Adafruit BusIO
+            # SD is needed by the FileUtils example (ListSdFiles).
+            - name: SD
           sketch-paths: |
             - examples
           enable-warnings-report: true

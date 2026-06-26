@@ -11,9 +11,9 @@ Ball	KEYWORD1
 Button	KEYWORD1
 ParallaxJoystick	KEYWORD1
 MovingAverageFilter	KEYWORD1
+SimpleLineGraph	KEYWORD1
 ScrollingLineGraph	KEYWORD1
 ScrollingLineGraphMultiValue	KEYWORD1
-MultiValueScrollingLineGraph	KEYWORD1
 GraphLine	KEYWORD1
 ColorName	KEYWORD1
 FileUtils	KEYWORD1
@@ -50,12 +50,16 @@ getShapeType	KEYWORD2
 getName	KEYWORD2
 isPressed	KEYWORD2
 wasPressed	KEYWORD2
+wasReleased	KEYWORD2
+wasJustPressed	KEYWORD2
 didStateChange	KEYWORD2
 add	KEYWORD2
 getAverage	KEYWORD2
 getAverageAsFloat	KEYWORD2
 isWindowFull	KEYWORD2
 addData	KEYWORD2
+addValue	KEYWORD2
+setMinMaxValue	KEYWORD2
 setDataLabel	KEYWORD2
 setAutoYAxis	KEYWORD2
 setMinMaxY	KEYWORD2

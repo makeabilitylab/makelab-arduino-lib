@@ -12,7 +12,7 @@
  * https://youtu.be/-dLtvL1bOn8
  *
  * See also:
- * LineGraph.hpp
+ * SimpleLineGraph.hpp
  * ScrollingLineGraph.hpp
  *
  * @section usage Usage Example
@@ -65,7 +65,7 @@
  * fragmentation that Arduino String comparisons would cause on memory-constrained
  * boards like the Uno (2KB SRAM).
  */
-enum ShapeType {
+enum class ShapeType {
   SHAPE,
   RECTANGLE,
   ROUND_RECT,
@@ -401,8 +401,6 @@ class Shape {
      * @return false If the shape does not overlap
      */
     virtual bool overlaps(const Shape& shape) const {
-      //Serial.println("We are in overlaps shape!");
-
       // based on https://stackoverflow.com/a/4098512
       return !(getRight() < shape._x ||
                getBottom() < shape._y ||
@@ -437,7 +435,7 @@ class Shape {
      * @return ShapeType
      */
     virtual ShapeType getShapeType() const {
-      return SHAPE;
+      return ShapeType::SHAPE;
     }
 
     /**
@@ -470,16 +468,21 @@ class Shape {
     }
 
     /**
-     * @brief Static function that calculates the Euclidean distance between two points
+     * @brief Static function that calculates the Euclidean distance between two points.
      *
-     * @param x1
-     * @param y1
-     * @param x2
-     * @param y2
-     * @return float
+     * @param x1 X coordinate of the first point
+     * @param y1 Y coordinate of the first point
+     * @param x2 X coordinate of the second point
+     * @param y2 Y coordinate of the second point
+     * @return float The straight-line distance between (x1,y1) and (x2,y2)
      */
     static float distance(int x1, int y1, int x2, int y2) {
-      return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+      // Use multiplication rather than pow(..., 2): on AVR, pow() is a slow
+      // floating-point call, while dx*dx is fast and exact. The long cast
+      // avoids int overflow before the values are widened for sqrt().
+      long dx = x2 - x1;
+      long dy = y2 - y1;
+      return sqrt((float)(dx * dx + dy * dy));
     }
 };
 
@@ -521,7 +524,7 @@ class Rectangle : public Shape {
     }
 
     ShapeType getShapeType() const override {
-      return RECTANGLE;
+      return ShapeType::RECTANGLE;
     }
 
     const char* getName() const override {
@@ -604,7 +607,7 @@ class RoundRect : public Rectangle {
     }
 
     ShapeType getShapeType() const override {
-      return ROUND_RECT;
+      return ShapeType::ROUND_RECT;
     }
 
     const char* getName() const override {
@@ -764,7 +767,7 @@ class Triangle : public Shape {
     int getY2() const { return _y2; }
 
     ShapeType getShapeType() const override {
-      return TRIANGLE;
+      return ShapeType::TRIANGLE;
     }
 
     const char* getName() const override {
@@ -824,9 +827,8 @@ class Circle : public Shape {
      * Uses distance between center points compared to sum of radii,
      * which is more precise than bounding-box overlap for circles.
      *
-     * @param circle
-     * @return true
-     * @return false
+     * @param circle The other circle to test against
+     * @return true if the two circles overlap, false otherwise
      */
     bool overlaps(const Circle& circle) const {
       float distanceFromCenterPoints = Shape::distance(getCenterX(), getCenterY(),
@@ -840,16 +842,15 @@ class Circle : public Shape {
      * uses the more precise radius-based overlap. Otherwise falls back
      * to the parent bounding-box overlap function.
      *
-     * @param shape
-     * @return true
-     * @return false
+     * @param shape The other shape to test against
+     * @return true if the shapes overlap, false otherwise
      */
     bool overlaps(const Shape& shape) const override {
       // Use ShapeType enum instead of string comparison to avoid
       // heap-allocating Arduino Strings on every collision check.
       // Ball returns CIRCLE for its ShapeType, so Ball-to-Circle and
       // Ball-to-Ball collisions correctly use radial overlap.
-      if (shape.getShapeType() == CIRCLE) {
+      if (shape.getShapeType() == ShapeType::CIRCLE) {
         return this->overlaps((const Circle&)shape);
       }
 
@@ -902,7 +903,7 @@ class Circle : public Shape {
     }
 
     ShapeType getShapeType() const override {
-      return CIRCLE;
+      return ShapeType::CIRCLE;
     }
 
     /**
@@ -945,7 +946,7 @@ class Ball : public Circle {
      * @brief Check if the ball has reached a vertical boundary.
      * @deprecated Use isOutOfBoundsY() instead, which is available on all shapes.
      */
-    boolean checkYBounce(int yMin, int yMax) const {
+    bool checkYBounce(int yMin, int yMax) const {
       return isOutOfBoundsY(yMin, yMax);
     }
 
@@ -953,7 +954,7 @@ class Ball : public Circle {
      * @brief Check if the ball has reached a horizontal boundary.
      * @deprecated Use isOutOfBoundsX() instead, which is available on all shapes.
      */
-    boolean checkXBounce(int xMin, int xMax) const {
+    bool checkXBounce(int xMin, int xMax) const {
       return isOutOfBoundsX(xMin, xMax);
     }
 
@@ -961,7 +962,7 @@ class Ball : public Circle {
     // correctly uses radial collision for Ball-to-Circle and
     // Ball-to-Ball overlap checks
     ShapeType getShapeType() const override {
-      return CIRCLE;
+      return ShapeType::CIRCLE;
     }
 
     const char* getName() const override {

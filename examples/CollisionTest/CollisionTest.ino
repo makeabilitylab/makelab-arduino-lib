@@ -20,10 +20,9 @@
  * Makeability Lab OLED lesson:
  * https://makeabilitylab.github.io/physcomp/advancedio/oled.html
  *
- * By Jon E. Froehlich
- * @jonfroehlich
- * https://jonfroehlich.github.io/
- * https://makeabilitylab.github.io/physcomp/
+ * By Professor Jon E. Froehlich
+ * Director, Makeability Lab: https://makeabilitylab.cs.washington.edu/
+ * Physical Computing Textbook: https://makeabilitylab.github.io/physcomp/
  */
 
 #include <Wire.h>
@@ -48,7 +47,7 @@ const char STR_LOADSCREEN_CREATOR[] = "Makeability Lab";
 const char STR_LOADSCREEN_APP_NAME[] = "Collision Test!";
 
 const int MAX_ANALOG_VAL = 1023;
-const enum JoystickYDirection JOYSTICK_Y_DIR = RIGHT;
+const JoystickYDirection JOYSTICK_Y_DIR = JoystickYDirection::RIGHT;
 
 // Analog joystick
 ParallaxJoystick _analogJoystick(JOYSTICK_UPDOWN_PIN, JOYSTICK_LEFTRIGHT_PIN, MAX_ANALOG_VAL, JOYSTICK_Y_DIR);
@@ -84,7 +83,7 @@ unsigned long _frameCount = 0;
 unsigned long _fpsStartTimeStamp = 0;
 
 // status bar
-const boolean _drawStatusBar = true; // change to show/hide status bar
+const bool _drawStatusBar = true; // change to show/hide status bar
 const int DELAY_LOOP_MS = 5;
 const int LOAD_SCREEN_SHOW_MS = 500;
 
@@ -101,7 +100,12 @@ void setup() {
 
   // In order for polymorphism to work, we need to use pointers
   // See: https://stackoverflow.com/a/45176572
-  // So, we dynamically create our shapes here
+  // So, we dynamically create our shapes here.
+  //
+  // Note: these shapes (and the array) live for the entire run of the sketch,
+  // so we never delete them. If you allocated shapes that came and went during
+  // gameplay, you'd want a matching `delete` for each `new` to avoid leaking
+  // the Arduino's limited SRAM.
   _targetShapes = new Shape*[NUM_TARGET_SHAPES];
   for (int i = 0; i < NUM_TARGET_SHAPES; i++) {
 

@@ -13,7 +13,7 @@
  *   ParallaxJoystick joystick(A0, A1);
  *
  *   // With orientation and 12-bit ADC (e.g., ESP32)
- *   ParallaxJoystick joystick(A0, A1, 4095, RIGHT);
+ *   ParallaxJoystick joystick(A0, A1, 4095, JoystickYDirection::RIGHT);
  *
  *   void loop() {
  *     joystick.read();
@@ -36,7 +36,7 @@
 // The joystick's orientation with respect to the user.
 // We need this because sometimes we have to place a joystick
 // upside down, etc. in our designs
-enum JoystickYDirection {
+enum class JoystickYDirection {
   UP,     ///< Y-axis label faces up (default, no remapping)
   RIGHT,  ///< Y-axis label faces right
   DOWN,   ///< Y-axis label faces down (both axes inverted)
@@ -53,7 +53,7 @@ class ParallaxJoystick {
 
     int _maxAnalogValue = DEFAULT_MAX_ANALOG_VALUE;
     int _joyStickCenterValue = int(DEFAULT_MAX_ANALOG_VALUE / 2);
-    enum JoystickYDirection _joystickYDir = UP;
+    JoystickYDirection _joystickYDir = JoystickYDirection::UP;
 
     int _upDownVal = 0;       ///< Most recent up/down reading (after orientation mapping)
     int _leftRightVal = 0;    ///< Most recent left/right reading (after orientation mapping)
@@ -142,14 +142,14 @@ class ParallaxJoystick {
       int joystickLeftRightVal = analogRead(_leftRightInputPin);
 
       // Remap axes based on how the joystick is physically oriented
-      if (_joystickYDir == RIGHT) {
+      if (_joystickYDir == JoystickYDirection::RIGHT) {
         int tmpX = joystickLeftRightVal;
         _leftRightVal = _maxAnalogValue - joystickUpDownVal;
         _upDownVal = tmpX;
-      } else if (_joystickYDir == DOWN) {
+      } else if (_joystickYDir == JoystickYDirection::DOWN) {
         _upDownVal = _maxAnalogValue - joystickUpDownVal;
         _leftRightVal = _maxAnalogValue - joystickLeftRightVal;
-      } else if (_joystickYDir == LEFT) {
+      } else if (_joystickYDir == JoystickYDirection::LEFT) {
         int tmpX = joystickLeftRightVal;
         _leftRightVal = joystickUpDownVal;
         _upDownVal = _maxAnalogValue - tmpX;
