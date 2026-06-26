@@ -2,8 +2,8 @@
  * @file GraphLine.hpp
  * @brief A single data series for plotting on a monochrome OLED.
  *
- * Provides the PointSymbol enum and GraphLine class used by both
- * LineGraph.hpp and ScrollingLineGraphMultiValue.hpp. Each GraphLine
+ * Provides the PointSymbol enum and GraphLine class used by
+ * ScrollingLineGraphMultiValue.hpp. Each GraphLine
  * stores a circular buffer of integer values and draws them using
  * a configurable point symbol (circle, square, triangle, or pixel).
  *
@@ -27,7 +27,7 @@
 #include <Adafruit_SSD1306.h>
 
 /** @brief Symbol shapes used to plot data points on a graph line. */
-enum PointSymbol {
+enum class PointSymbol {
   CIRCLE,    ///< Open circle
   SQUARE,    ///< Open square
   TRIANGLE,  ///< Open triangle
@@ -43,12 +43,11 @@ enum PointSymbol {
  */
 class GraphLine {
   protected:
-    int* _circularBuffer = NULL;  ///< Circular buffer of data values
-    int _bufferSize = -1;         ///< Number of slots in the buffer
-    long _sampleTotal = 0;        ///< Running sum (preserved from original, unused currently)
-    int _curWriteIndex = 0;       ///< Next write position in the buffer
-    bool _isBufferFull = false;   ///< True once the buffer has wrapped at least once
-    enum PointSymbol _symbol = CIRCLE; ///< Symbol used to render this line
+    int* _circularBuffer = nullptr;  ///< Circular buffer of data values
+    int _bufferSize = -1;            ///< Number of slots in the buffer
+    int _curWriteIndex = 0;          ///< Next write position in the buffer
+    bool _isBufferFull = false;      ///< True once the buffer has wrapped at least once
+    PointSymbol _symbol = PointSymbol::CIRCLE; ///< Symbol used to render this line
     int _ptSize = DEFAULT_SYMBOL_SIZE; ///< Size of each symbol in pixels (width and height)
 
   public:
@@ -74,9 +73,9 @@ class GraphLine {
     }
 
     ~GraphLine() {
-      if (_circularBuffer != NULL) {
+      if (_circularBuffer != nullptr) {
         delete[] _circularBuffer;
-        _circularBuffer = NULL;
+        _circularBuffer = nullptr;
         _bufferSize = -1;
       }
     }
@@ -193,19 +192,19 @@ class GraphLine {
       int halfSize = size / 2;
 
       switch (symbol) {
-        case CIRCLE:
+        case PointSymbol::CIRCLE:
         {
           disp.drawCircle(x, y, halfSize, SSD1306_WHITE);
           break;
         }
-        case SQUARE:
+        case PointSymbol::SQUARE:
         {
           int topLeftX = x - halfSize;
           int topLeftY = y - halfSize;
           disp.drawRect(topLeftX, topLeftY, size, size, SSD1306_WHITE);
           break;
         }
-        case TRIANGLE:
+        case PointSymbol::TRIANGLE:
         {
           int x0 = x - halfSize;
           int y0 = y + halfSize;
@@ -219,7 +218,7 @@ class GraphLine {
           disp.drawTriangle(x0, y0, x1, y1, x2, y2, SSD1306_WHITE);
           break;
         }
-        case POINT:
+        case PointSymbol::POINT:
         {
           disp.drawPixel(x, y, SSD1306_WHITE);
           break;

@@ -116,7 +116,7 @@ class ColorName {
                                           byte red, byte green, byte blue,
                                           bool debug = false) {
       if (numColors == 0) {
-        return NULL;
+        return nullptr;
       }
 
       if (debug) {
@@ -124,11 +124,11 @@ class ColorName {
                         red + ", " + green + ", " + blue + ")");
       }
 
-      ColorName* _bestMatchColorName = NULL;
+      ColorName* _bestMatchColorName = nullptr;
       long bestMatchDistance = 65535;
       for (unsigned int i = 0; i < numColors; i++) {
         ColorName* curColorName = &colorNames[i];
-        if (_bestMatchColorName == NULL) {
+        if (_bestMatchColorName == nullptr) {
           _bestMatchColorName = &colorNames[0];
         }
 

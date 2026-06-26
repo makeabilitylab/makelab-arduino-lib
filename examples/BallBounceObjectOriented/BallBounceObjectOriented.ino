@@ -19,10 +19,9 @@
  * Makeability Lab OLED lesson:
  * https://makeabilitylab.github.io/physcomp/advancedio/oled.html
  *
- * By Jon E. Froehlich
- * @jonfroehlich
- * https://jonfroehlich.github.io/
- * https://makeabilitylab.github.io/physcomp/
+ * By Professor Jon E. Froehlich
+ * Director, Makeability Lab: https://makeabilitylab.cs.washington.edu/
+ * Physical Computing Textbook: https://makeabilitylab.github.io/physcomp/
  */
 
 #include <Wire.h>
@@ -50,7 +49,7 @@ unsigned long _frameCount = 0;
 unsigned long _fpsStartTimeStamp = 0;
 
 // status bar
-const boolean _drawStatusBar = true; // change to show/hide status bar
+const bool _drawStatusBar = true; // change to show/hide status bar
 
 void setup() {
   Serial.begin(9600);

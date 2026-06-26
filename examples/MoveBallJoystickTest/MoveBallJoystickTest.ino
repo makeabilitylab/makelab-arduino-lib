@@ -24,10 +24,9 @@
  * Adafruit OLED tutorials:
  * https://learn.adafruit.com/monochrome-oled-breakouts
  *
- * By Jon E. Froehlich
- * @jonfroehlich
- * https://jonfroehlich.github.io/
- * https://makeabilitylab.github.io/physcomp/
+ * By Professor Jon E. Froehlich
+ * Director, Makeability Lab: https://makeabilitylab.cs.washington.edu/
+ * Physical Computing Textbook: https://makeabilitylab.github.io/physcomp/
  */
 
 #include <Shape.hpp>
@@ -52,7 +51,7 @@ const int JOYSTICK_LEFTRIGHT_PIN = A0;
 // Change to 4095 for 12-bit ADCs like ESP32 and 1023 for 10-bit ADCs like Arduino Uno/Leonardo
 const int MAX_ANALOG_VAL = 1023;
 
-const enum JoystickYDirection JOYSTICK_Y_DIR = RIGHT;
+const JoystickYDirection JOYSTICK_Y_DIR = JoystickYDirection::RIGHT;
 
 ParallaxJoystick _joystick(JOYSTICK_UPDOWN_PIN, JOYSTICK_LEFTRIGHT_PIN, MAX_ANALOG_VAL, JOYSTICK_Y_DIR);
 Ball _ball(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 5);
@@ -63,7 +62,7 @@ unsigned long _frameCount = 0;
 unsigned long _fpsStartTimeStamp = 0;
 
 // status bar
-const boolean _drawStatusBar = true; // change to show/hide status bar
+const bool _drawStatusBar = true; // change to show/hide status bar
 
 void setup() {
   Serial.begin(9600);

@@ -58,7 +58,7 @@ class FileUtils {
      * @return Number of matching files
      */
     static int countMatchingFiles(const String& path, String fileExt,
-                                  boolean includeSubdirs = false) {
+                                  bool includeSubdirs = false) {
       File file = SD.open(path);
       int cntMatchingFiles = countMatchingFiles(file, fileExt, includeSubdirs);
       file.close();
@@ -74,7 +74,7 @@ class FileUtils {
      * @return Number of matching files
      */
     static int countMatchingFiles(File dir, String fileExt,
-                                  boolean includeSubdirs = false) {
+                                  bool includeSubdirs = false) {
       // Force lower case for fileExt, which is done "in place"
       // https://www.arduino.cc/reference/en/language/variables/data-types/string/functions/tolowercase/
       fileExt.toLowerCase();
@@ -93,9 +93,6 @@ class FileUtils {
             entryFilename.toLowerCase();
             if (entryFilename.endsWith(fileExt)) {
               cntMatchingFiles++;
-              //Serial.println(entryFilename + " ends with " + fileExt);
-            } else {
-              //Serial.println(entryFilename + " does NOT end with " + fileExt);
             }
           }
           fileEntry.close();
@@ -134,7 +131,7 @@ class FileUtils {
      * @param path      The current path to search
      * @param fileExt   The file extension to search for; case-insensitive
      * @param arraySize [out] Set to the number of matching files found
-     * @return String*  An array of matching String paths, or NULL if none found
+     * @return String*  An array of matching String paths, or nullptr if none found
      */
     static String* getFilePaths(String path, String fileExt, int& arraySize) {
 
@@ -150,11 +147,11 @@ class FileUtils {
 
       int numMatchingFiles = countMatchingFiles(fileDir, fileExt);
 
-      // If no matching files, set arraySize to zero and return NULL
+      // If no matching files, set arraySize to zero and return nullptr
       if (numMatchingFiles <= 0) {
         arraySize = 0;
         fileDir.close();
-        return NULL;
+        return nullptr;
       }
 
       // Caller must delete[] this array when done
@@ -168,7 +165,6 @@ class FileUtils {
             String entryFilename = String(fileEntry.name());
             entryFilename.toLowerCase();
             if (entryFilename.endsWith(fileExt)) {
-              // Serial.println("Adding " + entryFilename + " at index " + (String)matchingFileIndex);
               String filenameWithPath = path + fileEntry.name();
               matchingFiles[matchingFileIndex++] = filenameWithPath;
             }
@@ -191,7 +187,7 @@ class FileUtils {
      * @param includeSubdirs If true, recurse into subdirectories (default true)
      */
     static void printDirectory(const String& path, int numTabs = 0,
-                               boolean includeSubdirs = true) {
+                               bool includeSubdirs = true) {
       Serial.println(path);
       File file = SD.open(path);
       printDirectory(file, numTabs, includeSubdirs);
@@ -206,13 +202,12 @@ class FileUtils {
      * @param includeSubdirs If true, recurse into subdirectories (default true)
      */
     static void printDirectory(File dir, int numTabs = 0,
-                               boolean includeSubdirs = true) {
+                               bool includeSubdirs = true) {
       while (true) {
 
         File entry = dir.openNextFile();
         if (!entry) {
           // no more files
-          //Serial.println("**nomorefiles**");
           break;
         }
 

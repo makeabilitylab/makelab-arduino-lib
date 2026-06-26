@@ -6,20 +6,20 @@
  * Supports multiple data series, each rendered with a different PointSymbol.
  * Includes auto-scaling Y-axis, optional axis labels, and a legend.
  *
- * This is the more feature-rich successor to the MultiValueScrollingLineGraph
- * class in LineGraph.hpp. If you only need one data series rendered as lines
- * (not symbols), see ScrollingLineGraph.hpp instead.
+ * If you only need one data series rendered as lines (not symbols), see
+ * ScrollingLineGraph.hpp. For the simplest, non-scrolling graph, see
+ * SimpleLineGraph.hpp.
  *
  * Video demo:
  * https://youtu.be/EJDewh8Y1TY
  *
  * See also:
- * LineGraph.hpp
+ * SimpleLineGraph.hpp
  * ScrollingLineGraph.hpp
  *
  * @section usage Usage Example
  * @code
- *   PointSymbol symbols[] = { CIRCLE, SQUARE };
+ *   PointSymbol symbols[] = { PointSymbol::CIRCLE, PointSymbol::SQUARE };
  *   ScrollingLineGraphMultiValue graph(2, symbols);
  *   graph.setAutoYAxis(true);
  *
@@ -49,7 +49,7 @@
 
 class ScrollingLineGraphMultiValue {
   protected:
-    GraphLine** _graphLines = NULL;
+    GraphLine** _graphLines = nullptr;
     int _numLines = -1;
 
     int _yMin = 0;
@@ -60,9 +60,9 @@ class ScrollingLineGraphMultiValue {
     int _widthGraph = 128;   // in pixels
     int _heightGraph = 64;   // in pixels
 
-    boolean _drawAxis = true;
-    boolean _isAutoYAxis = true;
-    boolean _drawLegend = true;
+    bool _drawAxis = true;
+    bool _isAutoYAxis = true;
+    bool _drawLegend = true;
 
   public:
     static const int DEFAULT_SYMBOL_SIZE = 4;
@@ -94,7 +94,7 @@ class ScrollingLineGraphMultiValue {
     }
 
     ~ScrollingLineGraphMultiValue() {
-      if (_graphLines != NULL) {
+      if (_graphLines != nullptr) {
         // Each _graphLines[i] was allocated with `new` (not `new[]`),
         // so we use `delete` (not `delete[]`)
         // From https://stackoverflow.com/a/4194228/388117
@@ -103,20 +103,26 @@ class ScrollingLineGraphMultiValue {
         }
 
         delete[] _graphLines;
-        _graphLines = NULL;
+        _graphLines = nullptr;
         _numLines = -1;
       }
     }
 
-    void setDrawLegend(boolean drawLegendOn) {
+    // Prevent copying — this class owns dynamically allocated GraphLine
+    // objects, and a shallow copy would cause double-free crashes when both
+    // copies are destroyed. (Matches GraphLine, ScrollingLineGraph, etc.)
+    ScrollingLineGraphMultiValue(const ScrollingLineGraphMultiValue&) = delete;
+    ScrollingLineGraphMultiValue& operator=(const ScrollingLineGraphMultiValue&) = delete;
+
+    void setDrawLegend(bool drawLegendOn) {
       _drawLegend = drawLegendOn;
     }
 
-    void setDrawAxis(boolean drawAxisOn) {
+    void setDrawAxis(bool drawAxisOn) {
       _drawAxis = drawAxisOn;
     }
 
-    void setAutoYAxis(boolean autoYAxisOn) {
+    void setAutoYAxis(bool autoYAxisOn) {
       _isAutoYAxis = autoYAxisOn;
     }
 

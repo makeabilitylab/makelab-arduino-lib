@@ -14,10 +14,9 @@
  *  - Makeability Lab library (Shape.hpp)
  *  - Adafruit SSD1306 and GFX libraries
  *
- * By Jon E. Froehlich
- * @jonfroehlich
- * https://jonfroehlich.github.io/
- * https://makeabilitylab.github.io/physcomp/
+ * By Professor Jon E. Froehlich
+ * Director, Makeability Lab: https://makeabilitylab.cs.washington.edu/
+ * Physical Computing Textbook: https://makeabilitylab.github.io/physcomp/
  */
 
 #include <Wire.h>
@@ -54,7 +53,7 @@ float _fps = 0;
 unsigned long _frameCount = 0;
 unsigned long _fpsStartTimeStamp = 0;
 
-const boolean _drawStatusBar = true;
+const bool _drawStatusBar = true;
 
 // Forward declarations
 void createObstacles();
@@ -102,7 +101,7 @@ void createObstacles() {
     bool placed = false;
 
     for (int attempt = 0; attempt < MAX_PLACEMENT_ATTEMPTS && !placed; attempt++) {
-      Shape* candidate = NULL;
+      Shape* candidate = nullptr;
 
       switch (i) {
         case 0: // Rectangle

@@ -23,10 +23,9 @@
  * Adafruit OLED tutorials:
  * https://learn.adafruit.com/monochrome-oled-breakouts
  *
- * By Jon E. Froehlich
- * @jonfroehlich
- * https://jonfroehlich.github.io/
- * https://makeabilitylab.github.io/physcomp/
+ * By Professor Jon E. Froehlich
+ * Director, Makeability Lab: https://makeabilitylab.cs.washington.edu/
+ * Physical Computing Textbook: https://makeabilitylab.github.io/physcomp/
  */
 #include <Wire.h>
 #include <SPI.h>
@@ -49,7 +48,7 @@ const int JOYSTICK_LEFTRIGHT_PIN = A0;
 const int SERVE_BUTTON_INPUT_PIN = 5;
 
 const int MAX_ANALOG_VAL = 1023;
-const enum JoystickYDirection JOYSTICK_Y_DIR = RIGHT;
+const JoystickYDirection JOYSTICK_Y_DIR = JoystickYDirection::RIGHT;
 
 // Analog joystick for left player
 ParallaxJoystick _analogJoystick(JOYSTICK_UPDOWN_PIN, JOYSTICK_LEFTRIGHT_PIN, MAX_ANALOG_VAL, JOYSTICK_Y_DIR);
@@ -101,7 +100,7 @@ enum Players _gameWinner = LEFT_PLAYER;
 float _fps = 0;
 unsigned long _frameCount = 0;
 unsigned long _fpsStartTimeStamp = 0;
-const boolean _drawFps = false; // change to show/hide fps display
+const bool _drawFps = false; // change to show/hide fps display
 
 void setup() {
   Serial.begin(9600);
